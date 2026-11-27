@@ -16,7 +16,9 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm build` writes a minified stylesheet and copies the site into `dist/` for Netlify.
+`pnpm build` writes `css/styles.css` and copies the site into `dist/` for Netlify.
+
+GitHub Pages serves this repo from a project path such as `/davids-closets/`. Page and asset links are relative, and `css/styles.css` is committed, so the published site can load its stylesheet without a build step. `.nojekyll` keeps Pages from running Jekyll on the CSS.
 
 ## Edit
 

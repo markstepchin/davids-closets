@@ -1,5 +1,9 @@
-function strip(path) {
-  return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+function pagePath(href, base = window.location.href) {
+  const url = new URL(href, base);
+  let path = url.pathname;
+  if (path.endsWith("/index.html")) path = path.slice(0, -"/index.html".length);
+  if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  return path || "/";
 }
 
 function initHeader() {
@@ -43,7 +47,7 @@ function initHeader() {
   }
 
   function syncActiveLinks() {
-    const path = strip(window.location.pathname);
+    const path = pagePath(window.location.href);
     const groups = [
       [header.querySelectorAll('nav[aria-label="Primary navigation"] a'), ["text-text-muted", "hover:text-text"]],
       [menu.querySelectorAll("nav a"), ["text-text-muted", "hover:text-text", "hover:bg-surface"]],
@@ -51,8 +55,8 @@ function initHeader() {
 
     groups.forEach(([links, inactive]) => {
       links.forEach((link) => {
-        const href = strip(link.getAttribute("href") || "");
-        const active = href === path || (href !== "/" && path.startsWith(href));
+        const href = pagePath(link.href);
+        const active = href === path;
         link.classList.toggle("bg-surface", active);
         link.classList.toggle("text-text", active);
         inactive.forEach((name) => link.classList.toggle(name, !active));

@@ -13,9 +13,11 @@ const files = [
   "favicon.svg",
   "og-image.png",
   "robots.txt",
+  ".nojekyll",
 ];
 
-mkdirSync("dist", { recursive: true });
+mkdirSync("dist/css", { recursive: true });
+cpSync("css/styles.css", "dist/css/styles.css");
 
 for (const file of files) {
   cpSync(file, `dist/${file}`, { recursive: true });

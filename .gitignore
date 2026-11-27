@@ -1,6 +1,5 @@
 dist/
 node_modules/
-css/styles.css
 
 .pnpm-store/
 package-lock.json
