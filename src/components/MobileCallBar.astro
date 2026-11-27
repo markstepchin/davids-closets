@@ -1,0 +1,22 @@
+---
+import { siteData } from '../data/siteData';
+---
+
+<div
+  id="mobile-call-bar"
+  class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-border bg-background lg:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom, 0px);"
+>
+  <a
+    href={`tel:${siteData.phoneForTel}`}
+    class="flex min-h-11 items-center justify-center px-3 text-sm font-medium text-text"
+  >
+    Call {siteData.phoneFormatted}
+  </a>
+  <a
+    href="/contact"
+    class="flex min-h-11 items-center justify-center bg-accent px-3 text-sm font-medium text-accent-fg hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+  >
+    Get a quote
+  </a>
+</div>

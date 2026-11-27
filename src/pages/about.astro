@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import { brand } from '../config/brand';
+import { siteData } from '../data/siteData';
+import { aboutImage } from '../config/images';
+
+const { about } = siteData;
+---
+
+<BaseLayout
+  title={`About · ${brand.name}`}
+  description={about.story.join(' ')}
+>
+  <Header slot="header" />
+
+  <section class="py-section">
+    <div class="mx-auto flex max-w-3xl flex-col items-center gap-8 px-4 sm:px-6">
+      <div class="w-full max-w-[12.5rem] overflow-hidden rounded-lg border border-border aspect-[3/4] lg:max-w-[16rem]">
+        <Image
+          src={aboutImage}
+          alt={about.photoAlt}
+          width={512}
+          height={683}
+          sizes="(min-width: 1024px) 16rem, 12.5rem"
+          loading="lazy"
+          decoding="async"
+          class="size-full object-cover"
+        />
+      </div>
+
+      <div class="w-full space-y-5">
+        <h1 class="font-heading text-h1 font-bold tracking-[-0.02em] text-text">
+          {about.heading}
+        </h1>
+
+        {about.story.map((paragraph) => (
+          <p class="text-text-muted leading-relaxed">{paragraph}</p>
+        ))}
+
+        <div class="space-y-4 pt-3">
+          <h2 class="font-heading text-xl font-bold tracking-[-0.02em] text-text">
+            {about.lifeHeading}
+          </h2>
+          <p class="leading-relaxed text-text">{about.life}</p>
+          <p class="leading-relaxed text-text">{about.licenseLine}</p>
+        </div>
+
+        <div class="flex flex-col items-start gap-4 pt-2">
+          <a href="/contact" class="btn-accent">
+            Get a quote
+          </a>
+          <a
+            href={`tel:${siteData.phoneForTel}`}
+            class="text-sm font-medium text-text-muted transition-colors hover:text-text"
+          >
+            {siteData.phoneFormatted}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

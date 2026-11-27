@@ -1,0 +1,61 @@
+---
+import { brand } from '../config/brand';
+import { siteData } from '../data/siteData';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-dark text-on-dark-muted" transition:persist>
+  <div class="mx-auto max-w-site px-4 py-12 sm:px-6 lg:py-14">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <a href="/" class="font-heading text-lg font-bold tracking-tight text-on-dark">
+          {brand.name}
+        </a>
+        {siteData.license && (
+          <p class="mt-1 text-xs font-medium">{siteData.license}</p>
+        )}
+        <p class="mt-3 max-w-xs text-sm leading-relaxed">
+          {siteData.serviceArea}
+        </p>
+      </div>
+
+      <div>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href={`tel:${siteData.phoneForTel}`} class="transition-colors hover:text-on-dark">
+              {siteData.phoneFormatted}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <ul class="space-y-2 text-sm">
+          {siteData.footerNav.map(({ label, href }) => (
+            <li>
+              <a href={href} class="transition-colors hover:text-on-dark">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-3 border-t border-on-dark-border pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <p>{siteData.legalLine}</p>
+      <div class="flex gap-4">
+        {siteData.footerLegal.map(({ label, href }) => (
+          <a href={href} class="transition-colors hover:text-on-dark">
+            {label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <p class="mt-4 text-xs">
+      &copy; {year} {brand.name}
+    </p>
+  </div>
+</footer>

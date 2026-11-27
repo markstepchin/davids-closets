@@ -1,0 +1,250 @@
+---
+import { Image } from "astro:assets";
+import { galleryImages as defaultImages } from "../config/images";
+import type { GalleryImage } from "../config/images";
+
+interface Props {
+  heading?: string;
+  images?: GalleryImage[];
+}
+
+const {
+  heading = "Recent work",
+  images = defaultImages,
+} = Astro.props;
+---
+
+<section class="bg-background py-section">
+  <div class="mx-auto max-w-site px-4 sm:px-6">
+    <div class="mb-10 lg:mb-14">
+      <h2 class="font-heading text-h2 font-bold tracking-[-0.02em] text-text">
+        {heading}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      {
+        images.map(({ src, alt }, idx) => (
+          <button
+            type="button"
+            class="group relative overflow-hidden rounded-lg border border-border bg-surface text-left"
+            data-gallery-item
+            data-gallery-index={idx}
+            aria-label={`View full image: ${alt}`}
+          >
+            <div class="relative aspect-4/3">
+              <div
+                class="absolute inset-0 animate-pulse bg-surface"
+                aria-hidden="true"
+                data-skeleton
+              />
+
+              <Image
+                src={src}
+                alt={alt}
+                width={800}
+                height={600}
+                widths={[400, 640, 800]}
+                quality={52}
+                sizes="(min-width: 1024px) 33vw, 50vw"
+                loading="lazy"
+                decoding="async"
+                class="relative size-full object-cover opacity-0"
+                data-gallery-img
+              />
+
+              <div
+                class="absolute inset-0 hidden flex-col items-center justify-center gap-2 bg-surface text-sm text-text-muted"
+                data-error-state
+                aria-label="Image unavailable"
+              >
+                <span class="text-xs">Image unavailable</span>
+              </div>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+
+    {/* ── Lightbox dialog ─────────────────────────────────────────── */}
+    <dialog
+      id="gallery-lightbox"
+      class="fixed inset-0 z-50 m-0 h-dvh w-dvw max-h-none max-w-none bg-dark/95 backdrop:bg-dark/80 open:flex open:items-center open:justify-center"
+      aria-label="Image gallery lightbox"
+    >
+      <div class="relative flex h-full w-full items-center justify-center">
+        <button
+          type="button"
+          data-lightbox-close
+          class="absolute right-3 top-3 z-10 flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5 sm:top-5"
+          aria-label="Close lightbox"
+        >
+          <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-lightbox-prev
+          class="absolute left-2 z-10 flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-5"
+          aria-label="Previous image"
+        >
+          <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <figure class="flex max-h-[85dvh] max-w-[90vw] items-center sm:max-w-[80vw]" data-lightbox-figure>
+          <img
+            src=""
+            alt=""
+            class="max-h-[85dvh] max-w-full rounded-md object-contain shadow-[0_8px_40px_rgba(0,0,0,0.35)]"
+            data-lightbox-img
+          />
+        </figure>
+
+        <button
+          type="button"
+          data-lightbox-next
+          class="absolute right-2 z-10 flex size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-5"
+          aria-label="Next image"
+        >
+          <svg class="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <span
+          class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/10 px-3 py-1 text-xs font-medium text-white/80"
+          data-lightbox-counter
+          aria-live="polite"
+        ></span>
+      </div>
+    </dialog>
+  </div>
+</section>
+
+<script>
+  function initGallery() {
+    document.querySelectorAll<HTMLElement>("[data-gallery-item]").forEach((item) => {
+      const img = item.querySelector<HTMLImageElement>("[data-gallery-img]");
+      const skeleton = item.querySelector<HTMLElement>("[data-skeleton]");
+      const errorState = item.querySelector<HTMLElement>("[data-error-state]");
+      if (!img || !skeleton || !errorState) return;
+
+      function onLoad() {
+        img!.classList.remove("opacity-0");
+        skeleton!.remove();
+      }
+
+      function onError() {
+        skeleton!.remove();
+        img!.classList.add("hidden");
+        errorState!.classList.remove("hidden");
+        errorState!.classList.add("flex");
+      }
+
+      if (img.complete) {
+        img.naturalWidth > 0 ? onLoad() : onError();
+        return;
+      }
+
+      img.addEventListener("load", onLoad, { once: true });
+      img.addEventListener("error", onError, { once: true });
+    });
+
+    const dialog = document.getElementById("gallery-lightbox") as HTMLDialogElement | null;
+    if (!dialog || dialog.dataset.lbInit === "true") return;
+    dialog.dataset.lbInit = "true";
+
+    const lbImg = dialog.querySelector<HTMLImageElement>("[data-lightbox-img]")!;
+    const lbCounter = dialog.querySelector<HTMLElement>("[data-lightbox-counter]")!;
+    const btnClose = dialog.querySelector<HTMLButtonElement>("[data-lightbox-close]")!;
+    const btnPrev = dialog.querySelector<HTMLButtonElement>("[data-lightbox-prev]")!;
+    const btnNext = dialog.querySelector<HTMLButtonElement>("[data-lightbox-next]")!;
+
+    type Slide = { src: string; alt: string };
+    let slides: Slide[] = [];
+    let current = 0;
+    let triggerEl: HTMLElement | null = null;
+
+    function collectSlides() {
+      slides = [];
+      document.querySelectorAll<HTMLElement>("[data-gallery-item]").forEach((item) => {
+        const img = item.querySelector<HTMLImageElement>("[data-gallery-img]");
+        if (!img) return;
+        slides.push({ src: img.currentSrc || img.src, alt: img.alt });
+      });
+    }
+
+    function show(index: number) {
+      current = ((index % slides.length) + slides.length) % slides.length;
+      const slide = slides[current];
+      lbImg.src = slide.src;
+      lbImg.alt = slide.alt;
+      lbCounter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    function open(index: number, trigger: HTMLElement) {
+      collectSlides();
+      if (slides.length === 0) return;
+      triggerEl = trigger;
+      show(index);
+      dialog?.showModal();
+    }
+
+    function close() {
+      dialog?.close();
+      triggerEl?.focus();
+      triggerEl = null;
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = (e.target as Element).closest<HTMLElement>("[data-gallery-index]");
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.galleryIndex ?? "0", 10);
+      open(idx, btn);
+    });
+
+    btnClose.addEventListener("click", close);
+    btnPrev.addEventListener("click", () => show(current - 1));
+    btnNext.addEventListener("click", () => show(current + 1));
+
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) close();
+    });
+
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let swiping = false;
+
+    dialog.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      swiping = true;
+    }, { passive: true });
+
+    dialog.addEventListener("touchend", (e) => {
+      if (!swiping || e.changedTouches.length !== 1) return;
+      swiping = false;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return;
+      dx < 0 ? show(current + 1) : show(current - 1);
+    }, { passive: true });
+
+    document.addEventListener("astro:before-swap", () => {
+      dialog.dataset.lbInit = "";
+    });
+  }
+
+  initGallery();
+  document.addEventListener("astro:after-swap", initGallery);
+</script>

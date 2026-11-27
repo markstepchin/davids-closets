@@ -1,0 +1,57 @@
+---
+import { siteData } from '../data/siteData';
+import { closetPairs } from '../config/images';
+import BeforeAfterSlider from './BeforeAfterSlider.astro';
+---
+
+<div id="closets">
+  <p class="sr-only">Types of closets</p>
+
+  {siteData.closetTypes.map((type, index) => {
+    const dark = index % 2 === 0;
+    const imageRight = index % 2 === 1;
+    const pair = closetPairs[type.imageKey];
+
+    return (
+      <section
+        class:list={[
+          'py-section',
+          dark ? 'bg-dark text-on-dark' : 'bg-background text-text',
+        ]}
+        aria-labelledby={`closet-${type.imageKey}`}
+      >
+        <div class="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12">
+          <div class:list={[imageRight ? 'lg:order-2' : 'lg:order-1']}>
+            <BeforeAfterSlider
+              beforeSrc={pair.before}
+              afterSrc={pair.after}
+              beforeAlt={pair.beforeAlt}
+              afterAlt={pair.afterAlt}
+              beforePlaceholder={pair.beforePlaceholder}
+              afterPlaceholder={pair.afterPlaceholder}
+              dark={dark}
+            />
+          </div>
+
+          <div class:list={['space-y-3', imageRight ? 'lg:order-1' : 'lg:order-2']}>
+            <h2
+              id={`closet-${type.imageKey}`}
+              class:list={[
+                'font-heading text-h2 font-bold tracking-[-0.02em]',
+                dark ? 'text-on-dark' : 'text-text',
+              ]}
+            >
+              {type.name}
+            </h2>
+            <p class:list={['text-lead leading-relaxed', dark ? 'text-on-dark-muted' : 'text-text-muted']}>
+              {type.subhead}
+            </p>
+            <p class:list={['text-lg font-medium', dark ? 'text-on-dark' : 'text-text']}>
+              {type.price}
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</div>
