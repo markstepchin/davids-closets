@@ -11,7 +11,6 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { brand } from '../config/brand';
 import { siteData } from '../data/siteData';
-import MobileCallBar from '../components/MobileCallBar.astro';
 
 interface Props {
   title?: string;
@@ -91,6 +90,5 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? brand.url);
     </main>
 
     <slot name="footer" />
-    <MobileCallBar />
   </body>
 </html>

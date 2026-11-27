@@ -284,9 +284,6 @@ const logoRest = logoRestWords.join(" ");
       menu.toggleAttribute("inert", !open);
       menu.classList.toggle("is-open", open);
       document.body.classList.toggle("overflow-hidden", open);
-      document.body.classList.toggle("drawer-open", open);
-      const callBar = document.getElementById("mobile-call-bar");
-      if (callBar) callBar.toggleAttribute("hidden", open);
 
       if (open) {
         focusableEls = getFocusable();
