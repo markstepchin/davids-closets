@@ -96,9 +96,69 @@ function initSliders() {
   document.querySelectorAll("[data-ba-slider]").forEach((root) => {
     const input = root.querySelector("input[type='range']");
     if (!input) return;
-    const setPos = (value) => root.style.setProperty("--pos", `${value}%`);
+
+    const setPos = (value) => {
+      const next = Math.min(100, Math.max(0, Number(value)));
+      input.value = String(Math.round(next));
+      root.style.setProperty("--pos", `${next}%`);
+    };
+
+    const fromClientX = (clientX) => {
+      const rect = root.getBoundingClientRect();
+      if (rect.width <= 0) return Number(input.value);
+      return ((clientX - rect.left) / rect.width) * 100;
+    };
+
     setPos(input.value);
     input.addEventListener("input", () => setPos(input.value));
+
+    let pointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+
+    root.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      dragging = event.pointerType === "mouse";
+      if (!dragging) return;
+      try {
+        root.setPointerCapture(event.pointerId);
+      } catch {
+        /* Synthetic events cannot capture. */
+      }
+      setPos(fromClientX(event.clientX));
+    });
+
+    root.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== pointerId) return;
+      if (!dragging) {
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        if (Math.hypot(dx, dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) {
+          pointerId = null;
+          return;
+        }
+        dragging = true;
+        try {
+          root.setPointerCapture(event.pointerId);
+        } catch {
+          /* Synthetic events cannot capture. */
+        }
+      }
+      setPos(fromClientX(event.clientX));
+    });
+
+    const end = (event) => {
+      if (event.pointerId !== pointerId) return;
+      pointerId = null;
+      dragging = false;
+    };
+    root.addEventListener("pointerup", end);
+    root.addEventListener("pointercancel", end);
   });
 }
 

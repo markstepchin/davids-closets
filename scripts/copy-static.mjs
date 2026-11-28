@@ -11,7 +11,6 @@ const files = [
   "js",
   "images",
   "favicon.svg",
-  "og-image.png",
   "robots.txt",
   ".nojekyll",
 ];
