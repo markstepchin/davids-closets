@@ -32,14 +32,21 @@ function initHeader() {
     }
   }
 
+  const mobileCta = header.querySelector(".header-mobile-cta");
+
+  function syncHeaderHeight() {
+    const bar = header.firstElementChild;
+    if (bar) header.style.setProperty("--header-bar-h", `${bar.getBoundingClientRect().height}px`);
+  }
+
   function setMenuOpen(open) {
     if (isDesktop()) open = false;
+    syncHeaderHeight();
     btn.setAttribute("aria-expanded", String(open));
     menu.toggleAttribute("inert", !open);
     menu.classList.toggle("is-open", open);
     document.body.classList.toggle("overflow-hidden", open);
-    const bar = header.firstElementChild;
-    document.body.style.paddingTop = open && bar ? `${bar.getBoundingClientRect().height}px` : "";
+    mobileCta?.toggleAttribute("inert", open);
     if (open) {
       focusable = getFocusable();
       document.addEventListener("keydown", trapFocus);
@@ -87,6 +94,7 @@ function initHeader() {
   });
 
   window.addEventListener("resize", () => {
+    syncHeaderHeight();
     if (isDesktop() && btn.getAttribute("aria-expanded") === "true") setMenuOpen(false);
   });
 

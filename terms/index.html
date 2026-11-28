@@ -31,7 +31,11 @@
           <a href="tel:+15092515430" class="btn-call">Call (509) 251-5430</a>
           <a href="../contact/" class="btn-accent px-5 py-2.5 text-sm">Get a quote</a>
         </div>
-        <div class="flex shrink-0 items-center lg:hidden">
+        <div class="flex shrink-0 items-center gap-1.5 lg:hidden">
+          <div class="header-mobile-cta flex items-center gap-1.5">
+            <a href="tel:+15092515430" class="btn-call min-h-8 px-3.5 py-1 text-xs" aria-label="Call (509) 251-5430">Call</a>
+            <a href="../contact/" class="btn-accent min-h-8 px-3.5 py-1 text-xs">Quote</a>
+          </div>
           <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" class="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text">
             <span class="sr-only">Toggle menu</span>
             <span class="hamburger-box" aria-hidden="true">
@@ -42,19 +46,19 @@
           </button>
         </div>
       </div>
-      <div id="mobile-menu" class="mobile-drawer" inert>
-        <div class="border-t border-border bg-background">
-          <nav class="flex flex-col gap-1 px-4 pt-4" aria-label="Mobile navigation">
-            <a href="../" class="rounded-md px-3 py-3 text-base font-medium transition-colors text-text-muted hover:text-text hover:bg-surface">Home</a>
-            <a href="../about/" class="rounded-md px-3 py-3 text-base font-medium transition-colors text-text-muted hover:text-text hover:bg-surface">About</a>
-          </nav>
-          <div class="mt-auto flex flex-col gap-3 border-t border-border px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <a href="tel:+15092515430" class="btn-call">Call (509) 251-5430</a>
-            <a href="../contact/" class="btn-accent">Get a quote</a>
-          </div>
+    </header>
+    <div id="mobile-menu" class="mobile-drawer" inert>
+      <div class="border-t border-border bg-background">
+        <nav class="flex flex-col gap-1 px-4 pt-4" aria-label="Mobile navigation">
+          <a href="../" class="rounded-md px-3 py-3 text-base font-medium transition-colors text-text-muted hover:text-text hover:bg-surface">Home</a>
+          <a href="../about/" class="rounded-md px-3 py-3 text-base font-medium transition-colors text-text-muted hover:text-text hover:bg-surface">About</a>
+        </nav>
+        <div class="mt-auto flex flex-col gap-3 border-t border-border px-4 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <a href="tel:+15092515430" class="btn-call">Call (509) 251-5430</a>
+          <a href="../contact/" class="btn-accent">Get a quote</a>
         </div>
       </div>
-    </header>
+    </div>
     <main id="main">
 <section class="bg-primary py-14 sm:py-16 lg:py-20">
       <div class="mx-auto max-w-site px-4 sm:px-6">
