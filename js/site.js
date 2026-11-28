@@ -38,6 +38,8 @@ function initHeader() {
     menu.toggleAttribute("inert", !open);
     menu.classList.toggle("is-open", open);
     document.body.classList.toggle("overflow-hidden", open);
+    const bar = header.firstElementChild;
+    document.body.style.paddingTop = open && bar ? `${bar.getBoundingClientRect().height}px` : "";
     if (open) {
       focusable = getFocusable();
       document.addEventListener("keydown", trapFocus);
